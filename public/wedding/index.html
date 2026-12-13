@@ -33,10 +33,18 @@
       '.note': 'Pronto recibirás la invitación formal',
       '.subtitle': 'Por ahora, solo queremos que apartes ese fin de semana. ¡Pronto te contamos más!'
     }
-    const labels = Object.entries(translations).map(([selector, spanish]) => {
+    // Stack both translations so the longer one reserves space in either language.
+    for (const [selector, spanish] of Object.entries(translations)) {
       const element = document.querySelector(selector)
-      return { element, english: element.textContent, spanish }
-    })
+      const englishText = document.createElement('span')
+      englishText.lang = 'en'
+      englishText.textContent = element.textContent
+      const spanishText = document.createElement('span')
+      spanishText.lang = 'es-MX'
+      spanishText.textContent = spanish
+      element.classList.add('translation')
+      element.replaceChildren(englishText, spanishText)
+    }
     const portrait = document.querySelector('img')
     const originalAlt = portrait.alt
     const originalTitle = document.title
@@ -45,9 +53,6 @@
       document.documentElement.lang = spanish ? 'es-MX' : 'en'
       document.title = spanish ? 'Komran & Jimena · 18 de Junio, 2027' : originalTitle
       portrait.alt = spanish ? 'Komran y Jimena abrazados en blanco y negro' : originalAlt
-      for (const label of labels) {
-        label.element.textContent = spanish ? label.spanish : label.english
-      }
       toggle.lang = spanish ? 'en' : 'es'
       toggle.textContent = spanish ? 'English' : 'Español'
     })
