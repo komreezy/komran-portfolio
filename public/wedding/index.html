@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/wedding/style.css">
 </head>
 <body>
+  <button type="button" lang="es" id="language">Español</button>
   <main>
     <header>
       <p>Save the date</p>
@@ -16,11 +17,40 @@
     <img src="/wedding/portrait.jpg" width="1024" height="1535" alt="Komran and Jimena embracing in black and white">
     <footer>
       <div class="details">
-        <p>General Prim<br>Mexico City, México</p>
+        <p>General Prim<br><span id="city">Mexico City, México</span></p>
         <time datetime="2027-06-18">June 18, 2027</time>
       </div>
       <p class="note">Formal invitation to follow</p>
+      <p class="subtitle">Just a little heads-up to keep the weekend open. We’ll share more details soon!</p>
     </footer>
   </main>
+  <script>
+    const toggle = document.querySelector('#language')
+    const translations = {
+      'header p': 'Aparta la fecha',
+      '#city': 'Ciudad de México',
+      'time': '18 de Junio, 2027',
+      '.note': 'Pronto recibirás la invitación formal',
+      '.subtitle': 'Por ahora, solo queremos que apartes ese fin de semana. ¡Pronto te contamos más!'
+    }
+    const labels = Object.entries(translations).map(([selector, spanish]) => {
+      const element = document.querySelector(selector)
+      return { element, english: element.textContent, spanish }
+    })
+    const portrait = document.querySelector('img')
+    const originalAlt = portrait.alt
+    const originalTitle = document.title
+    toggle.addEventListener('click', () => {
+      const spanish = document.documentElement.lang === 'en'
+      document.documentElement.lang = spanish ? 'es-MX' : 'en'
+      document.title = spanish ? 'Komran & Jimena · 18 de Junio, 2027' : originalTitle
+      portrait.alt = spanish ? 'Komran y Jimena abrazados en blanco y negro' : originalAlt
+      for (const label of labels) {
+        label.element.textContent = spanish ? label.spanish : label.english
+      }
+      toggle.lang = spanish ? 'en' : 'es'
+      toggle.textContent = spanish ? 'English' : 'Español'
+    })
+  </script>
 </body>
 </html>
